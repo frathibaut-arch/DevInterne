@@ -1,0 +1,14 @@
+D:\DEV c#\AntiGravity\DocuWareAuth\bin\Debug\net9.0\DocuWareAuth.exe
+D:\DEV c#\AntiGravity\DocuWareAuth\bin\Debug\net9.0\DocuWareAuth.deps.json
+D:\DEV c#\AntiGravity\DocuWareAuth\bin\Debug\net9.0\DocuWareAuth.runtimeconfig.json
+D:\DEV c#\AntiGravity\DocuWareAuth\bin\Debug\net9.0\DocuWareAuth.dll
+D:\DEV c#\AntiGravity\DocuWareAuth\bin\Debug\net9.0\DocuWareAuth.pdb
+D:\DEV c#\AntiGravity\DocuWareAuth\obj\Debug\net9.0\DocuWareAuth.GeneratedMSBuildEditorConfig.editorconfig
+D:\DEV c#\AntiGravity\DocuWareAuth\obj\Debug\net9.0\DocuWareAuth.AssemblyInfoInputs.cache
+D:\DEV c#\AntiGravity\DocuWareAuth\obj\Debug\net9.0\DocuWareAuth.AssemblyInfo.cs
+D:\DEV c#\AntiGravity\DocuWareAuth\obj\Debug\net9.0\DocuWareAuth.csproj.CoreCompileInputs.cache
+D:\DEV c#\AntiGravity\DocuWareAuth\obj\Debug\net9.0\DocuWareAuth.dll
+D:\DEV c#\AntiGravity\DocuWareAuth\obj\Debug\net9.0\refint\DocuWareAuth.dll
+D:\DEV c#\AntiGravity\DocuWareAuth\obj\Debug\net9.0\DocuWareAuth.pdb
+D:\DEV c#\AntiGravity\DocuWareAuth\obj\Debug\net9.0\DocuWareAuth.genruntimeconfig.cache
+D:\DEV c#\AntiGravity\DocuWareAuth\obj\Debug\net9.0\ref\DocuWareAuth.dll

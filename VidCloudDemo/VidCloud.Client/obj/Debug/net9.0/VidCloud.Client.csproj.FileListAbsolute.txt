@@ -1,0 +1,16 @@
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\bin\Debug\net9.0\VidCloud.Client.exe
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\bin\Debug\net9.0\VidCloud.Client.deps.json
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\bin\Debug\net9.0\VidCloud.Client.runtimeconfig.json
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\bin\Debug\net9.0\VidCloud.Client.dll
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\bin\Debug\net9.0\VidCloud.Client.pdb
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\obj\Debug\net9.0\VidCloud.Client.GeneratedMSBuildEditorConfig.editorconfig
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\obj\Debug\net9.0\VidCloud.Client.AssemblyInfoInputs.cache
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\obj\Debug\net9.0\VidCloud.Client.AssemblyInfo.cs
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\obj\Debug\net9.0\VidCloud.Client.csproj.CoreCompileInputs.cache
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\obj\Debug\net9.0\VidCloud.Client.sourcelink.json
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\obj\Debug\net9.0\VidCloud.Client.dll
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\obj\Debug\net9.0\refint\VidCloud.Client.dll
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\obj\Debug\net9.0\VidCloud.Client.pdb
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\obj\Debug\net9.0\VidCloud.Client.genruntimeconfig.cache
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\obj\Debug\net9.0\ref\VidCloud.Client.dll
+D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Client\obj\Debug\net9.0\VidCloud.Client.csproj.AssemblyReference.cache

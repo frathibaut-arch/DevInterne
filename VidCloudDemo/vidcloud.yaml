@@ -1,0 +1,2737 @@
+openapi: 3.0.1
+info:
+  title: VIDCloud API
+  description: API documentation
+  version: 2.1.0
+servers:
+- url: https://app-vidsigner-vidcloudpub-{enviroment}.azurewebsites.net/api/{version}
+  variables:
+    enviroment:
+      default: pre
+      enum:
+        - dev
+        - pre
+        - pro
+    version:
+      default: v2.1
+      enum:
+        - v2.1
+paths:
+  /devices:
+    get:
+      tags:
+      - Devices
+      summary: Get a list of devices for a subscription. The subscription is passed in the http authentication
+      operationId: GetDevicesBySubscription
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DeviceDto'
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DeviceDto'
+            application/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DeviceDto'
+            text/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DeviceDto'
+        401:
+          $ref: '#/components/responses/Unauthorized' 
+        404:
+          $ref: '#/components/responses/NotFound'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /documents:
+    post:
+      tags:
+      - Documents
+      summary: Add a new document to sign in VIDCloud
+      operationId: AddDocument
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      requestBody:
+        description: The DTO with the data of the document and the signer
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/DocumentDto'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/DocumentDto'
+          text/xml:
+            schema:
+              $ref: '#/components/schemas/DocumentDto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DocumentDto'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocGuidDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/DocGuidDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/DocGuidDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/DocGuidDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /documents/{Id}:
+    delete:
+      tags:
+      - Documents
+      summary: Deletes an unsigned document into ViDCloud
+      operationId: DeleteDocumentById
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_DocumentId'
+      responses:
+        204:
+          description: No Content
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+    get:
+      tags:
+      - Documents
+      summary: Returns information and content of a document
+      operationId: GetDocumentById
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_DocumentId'
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentContentDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/DocumentContentDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/DocumentContentDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/DocumentContentDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /signeddocuments:
+    get:
+      tags:
+      - Signed Documents
+      summary: Returns all the signed documents for a subscription that have not yet been downloaded. This method is used by the service component.
+      operationId: GetSignedDocumentsBySubscription
+      security:
+      - BasicAuth: [admin]
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocGuidDto'
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocGuidDto'
+            application/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocGuidDto'
+            text/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocGuidDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /signeddocuments/{Id}:
+    get:
+      tags:
+      - Signed Documents
+      summary: Returns all the information and content of a signed document
+      operationId: GetSignedDocumentsById
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_DocumentId'
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignedDocumentDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/SignedDocumentDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/SignedDocumentDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/SignedDocumentDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+    delete:
+      tags:
+      - Signed Documents
+      summary: Deletes a signed document by id
+      operationId: DeleteSignedDocumentsById
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_DocumentId'
+      responses:
+        204:
+          description: No Content
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /documentinfo/{Id}:
+    get:
+      tags:
+      - Documents Information
+      summary: Get Document Information
+      operationId: GetDocumentsInformationById
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_DocumentId'
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentInfoDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/DocumentInfoDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/DocumentInfoDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/DocumentInfoDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /documentbatchinfo/{Id}:
+    get:
+      tags:
+        - Documents Batch Information
+      summary: Returns the status batch information and the status of each document that have been included in the batch
+      operationId: GetDocumentBatchInformationById
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_BatchId'
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BatchInfoDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/BatchInfoDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/BatchInfoDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/BatchInfoDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /documentlist/{Status}:
+    get:
+      tags:
+      - Documents List
+      summary: Returns a list of documents by specific type
+      operationId: GetDocumentListByStatusAndPagination
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_GetDocumentListByStatus'
+      - $ref: '#/components/parameters/Query_PaginationSearchText'
+      - $ref: '#/components/parameters/Query_PaginationPageNumber'
+      - $ref: '#/components/parameters/Query_PaginationPageSize'
+      - $ref: '#/components/parameters/Query_PaginationOrderBy'
+      - $ref: '#/components/parameters/Query_PaginationOrderType'
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetDocumentListItemsDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/GetDocumentListItemsDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'        
+    delete:
+      tags:
+      - Documents List
+      summary: Deletes a list of a type of documents of a subscription by specific type
+      operationId: DeleteDocumentsByStatus
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_DeleteDocumentListByStatus'
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocumentListDeleteResultDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/DocumentListDeleteResultDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/DocumentListDeleteResultDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/DocumentListDeleteResultDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /documentsbydevice:
+    get:
+      tags:
+      - Documents By Device
+      summary: Returns the list of unsigned documents on a device older than X minutes
+      operationId: GetDocumentsByDevice
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - name: device
+        in: query
+        description: The device to return the pending documents
+        example: TEST-1A2B-VIDM0001
+        required: true
+        schema:
+          type: string
+      - name: filter
+        in: query
+        description: Filter is like filter='minutesold gt x'
+        example: 'minutesold gt 5'
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocumentListItemDto'
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocumentListItemDto'
+            application/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocumentListItemDto'
+            text/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocumentListItemDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /signeddocuments/{Id}/report/{Lang}:
+    get:
+      tags:
+      - Signed Documents
+      summary: Returns report with all evidences for a given language
+      operationId: GetSignedDocumentReportByDocumentIdAndLanguageCode
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_DocumentId'
+      - $ref: '#/components/parameters/Path_Lang'
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignedDocumentReportDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/SignedDocumentReportDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/SignedDocumentReportDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/SignedDocumentReportDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /signature/{Id}/vidremoteurl:
+    get:
+      tags:
+      - Signature
+      summary: Get signature ViDRemote URL
+      operationId: GetSignatureViDRemoteURLBySignerId
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_SignerId'
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SignatureViDRemoteURLDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/SignatureViDRemoteURLDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/SignatureViDRemoteURLDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/SignatureViDRemoteURLDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+    put:
+      tags:
+      - Signature
+      summary: Send ViDRemote URL by channel specified
+      operationId: PutSignaturViDRemoteURLBySignerId
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_SignerId'
+      requestBody:
+        description: Channel and destination
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SignatureViDRemoteURLChannelDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/SignatureViDRemoteURLChannelDto'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/SignatureViDRemoteURLChannelDto'
+          text/xml:
+            schema:
+              $ref: '#/components/schemas/SignatureViDRemoteURLChannelDto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SignatureViDRemoteURLChannelDto'
+      responses:
+        204:
+          description: No Content
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /signature/{Id}/attachments:
+    post:
+      tags:
+      - Signature
+      summary: Post attachment to sign
+      operationId: PostSignatureAttachmentsBySignerId
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_SignerId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AttachmentDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/AttachmentDto'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/AttachmentDto'
+          text/xml:
+            schema:
+              $ref: '#/components/schemas/AttachmentDto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/AttachmentDto'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AttachmentGuidDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/AttachmentGuidDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/AttachmentGuidDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/AttachmentGuidDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /signature/{Id}/signerdata:
+    put:
+      tags:
+      - Signature
+      operationId: PutSignerDataBySignerId
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_SignerId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VIDremoteSignerDataDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/VIDremoteSignerDataDto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/VIDremoteSignerDataDto'
+        required: true
+      responses:
+        204:
+          description: No Content
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /documents/{Id}/expire:
+    put:
+      tags:
+      - Documents
+      summary: This service allows you to mark an unsigned document as expired.
+      operationId: PutDocumentExpireByDocumentId
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_DocumentId'
+      responses:
+        204:
+          description: No Content
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /documentbatch:
+    post:
+      tags:
+      - Documents Batch
+      summary: Starts a new post document batch operation
+      operationId: PostBatch
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      requestBody:
+        description: The DTO with the data of the documents and the signers to post
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BatchDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/BatchDto'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/BatchDto'
+          text/xml:
+            schema:
+              $ref: '#/components/schemas/BatchDto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/BatchDto'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocBatchGuidDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/DocBatchGuidDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/DocBatchGuidDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/DocBatchGuidDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /documentbatch/{Id}/document:
+    post:
+      tags:
+      - Documents Batch
+      summary: Post document operation
+      operationId: PostDocumentIntoBatchById
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_BatchId'
+      requestBody:
+        description: The DTO with the data of the document and the signers
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentBatchV2_0Dto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/DocumentBatchV2_0Dto'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/DocumentBatchV2_0Dto'
+          text/xml:
+            schema:
+              $ref: '#/components/schemas/DocumentBatchV2_0Dto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DocumentBatchV2_0Dto'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DocGuidDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/DocGuidDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/DocGuidDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/DocGuidDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /documentbatch/{Id}/status:
+    put:
+      tags:
+      - Documents Batch
+      summary: Closes batch operation
+      operationId: PutDocumentBatchStatusById
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_BatchId'
+      requestBody:
+        description: The DTO with the batch status
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DocumentBatchStatusDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/DocumentBatchStatusDto'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/DocumentBatchStatusDto'
+          text/xml:
+            schema:
+              $ref: '#/components/schemas/DocumentBatchStatusDto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/DocumentBatchStatusDto'
+        required: true
+      responses:
+        204:
+          description: No Content
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /documentbatch/{Id}:
+    delete:
+      tags:
+      - Documents Batch
+      summary: Deletes batch operation only for testing purpouses
+      operationId: DeleteBatchByBatchId
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_BatchId'
+      responses:
+        204:
+          description: No Content
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+  /search:
+    post:
+      tags:
+      - Search
+      summary: 'Allow performing searches in VIDsigner. Return the list of DocGUID that full fill with the search terms. The list of search terms allowed: ''additionaldata'' and ''elementtype'''
+      operationId: PostSearch
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      requestBody:
+        description: The DTO terms that will be used in the search.This eg. works
+          if you did a POST/document with additionalData="My Additional Data Trial"
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchTermsDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/SearchTermsDto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/SearchTermsDto'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocGuidDto'
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocGuidDto'
+            application/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocGuidDto'
+            text/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/DocGuidDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError' 
+  /edeliveries:
+    post:
+      tags:
+      - E-Deliveries
+      summary: To create a new edelivery notification
+      operationId: PostEDeliveries
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EDeliveryDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/EDeliveryDto'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/EDeliveryDto'
+          text/xml:
+            schema:
+              $ref: '#/components/schemas/EDeliveryDto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EDeliveryDto'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EDeliveryGuidDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/EDeliveryGuidDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/EDeliveryGuidDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/EDeliveryGuidDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'
+    get:
+      tags:
+      - E-Deliveries
+      summary: To get edelivery notifications for subscription
+      operationId: GetEDeliveries
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EDeliverySummaryDto'
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EDeliverySummaryDto'
+            application/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EDeliverySummaryDto'
+            text/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EDeliverySummaryDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'   
+  /edeliveries/{Id}:
+    get:
+      tags:
+      - E-Deliveries
+      summary: To get edelivery notification details by url/{guid}
+      operationId: GetEDeliveryById
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_DocumentId'
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EDeliveryInfoDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/EDeliveryInfoDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/EDeliveryInfoDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/EDeliveryInfoDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError' 
+    delete:
+      tags:
+      - E-Deliveries
+      summary: To delete edelivery notification by Id
+      operationId: DeleteEDeliveryById
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_DocumentId'
+      responses:
+        204:
+          description: No Content
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError' 
+  /edeliveries/{Id}/report/{Lang}:
+    get:
+      tags:
+      - E-Deliveries
+      summary: To get edelivery evidence report in the specific language by url/{guid}/report/{lang}
+      operationId: GetEDeliveriesReportByDocumentId
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_DocumentId'
+      - $ref: '#/components/parameters/Path_Lang'
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EDeliveryReportDto'
+            text/json:
+              schema:
+                $ref: '#/components/schemas/EDeliveryReportDto'
+            application/xml:
+              schema:
+                $ref: '#/components/schemas/EDeliveryReportDto'
+            text/xml:
+              schema:
+                $ref: '#/components/schemas/EDeliveryReportDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError' 
+  /edeliveries/{Id}/reminders:
+    put:
+      tags:
+      - E-Deliveries
+      summary: To send an edelivery reminder manually
+      operationId: PutEDeliveriesRemindersByDocumentId
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      parameters:
+      - $ref: '#/components/parameters/Path_DocumentId'
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EDeliveryReminderChannelDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/EDeliveryReminderChannelDto'
+          application/xml:
+            schema:
+              $ref: '#/components/schemas/EDeliveryReminderChannelDto'
+          text/xml:
+            schema:
+              $ref: '#/components/schemas/EDeliveryReminderChannelDto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EDeliveryReminderChannelDto'
+        required: true
+      responses:
+        204:
+          description: No Content
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError'         
+  /edeliveries/search:
+    post:
+      tags:
+      - E-Deliveries
+      summary: To get edelivery notifications for subscription
+      operationId: PostEDeliveriesSearch
+      security:
+      - BasicAuth: [admin]
+      - BearerAuth: [admin]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EDeliverySearchTermsDto'
+          text/json:
+            schema:
+              $ref: '#/components/schemas/EDeliverySearchTermsDto'
+          application/x-www-form-urlencoded:
+            schema:
+              $ref: '#/components/schemas/EDeliverySearchTermsDto'
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EDeliverySummaryDto'
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EDeliverySummaryDto'
+            application/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EDeliverySummaryDto'
+            text/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/EDeliverySummaryDto'
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError' 
+  /oauth/token:
+    post:
+      tags:
+      - Authorization
+      summary: Return an OauthResponseDTO object that contains the access token to call services. The type of the token is “Bearer” and it is valid for 3600 seconds. When token expires it is necessary to request another.
+      operationId: PostAuthentication
+      security:
+      - BasicAuth: [admin]
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                grand_type: 
+                  type: string
+                username:
+                  type: string
+                password:
+                  type: string
+                scope:
+                  type: string
+        required: true
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  token_type:
+                    type: string
+                    example: Bearer
+                  access_toke:
+                    type: string
+                    example: 'eyJhbGci.OiJIUzI1NiIsInR.5cCI6IkpXVCJ9'
+                  expire_in:
+                    type: string
+            text/json:
+              schema:
+                type: object
+                properties:
+                  token_type:
+                    type: string
+                    example: Bearer
+                  access_toke:
+                    type: string
+                    example: 'eyJhbGci.OiJIUzI1NiIsInR.5cCI6IkpXVCJ9'
+                  expire_in:
+                    type: string
+            application/xml:
+              schema:
+                type: object
+                properties:
+                  token_type:
+                    type: string
+                    example: Bearer
+                  access_toke:
+                    type: string
+                    example: 'eyJhbGci.OiJIUzI1NiIsInR.5cCI6IkpXVCJ9'
+                  expire_in:
+                    type: string
+            text/xml:
+              schema:
+                type: object
+                properties:
+                  token_type:
+                    type: string
+                    example: Bearer
+                  access_toke:
+                    type: string
+                    example: 'eyJhbGci.OiJIUzI1NiIsInR.5cCI6IkpXVCJ9'
+                  expire_in:
+                    type: string
+        400:
+          $ref: '#/components/responses/BadRequest'
+        401:
+          $ref: '#/components/responses/Unauthorized'
+        403:
+          $ref: '#/components/responses/Forbidden'
+        404:
+          $ref: '#/components/responses/NotFound'
+        409:
+          $ref: '#/components/responses/Conflict'
+        500:
+          $ref: '#/components/responses/InternalServerError' 
+  /documents/{id}/loginfo:
+    get:
+      tags:
+      - Documents
+      summary: Returns information and content of a document
+      operationId: Documents_GetDocumentLogInfo
+      parameters:
+      - name: id
+        in: path
+        description: Doc GUI&lt;1234&gt;
+        required: true
+        schema:
+          type: string
+      responses:
+        200:
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.DocumentTraceDTO'
+            text/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.DocumentTraceDTO'
+            application/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.DocumentTraceDTO'
+            text/xml:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.DocumentTraceDTO'
+  /remotedocument:
+    post:
+      tags:
+      - Remote Document
+      summary: Process a specific remote document
+      operationId: PostRemoteDocument
+      responses:
+        200:
+          description: OK
+components:
+  schemas:
+    VIDCloudExceptionResponse:
+      type: string
+    DeviceDto:
+      type: object
+      properties:
+        DeviceName:
+          type: string
+        DeviceDescription:
+          type: string
+    DocumentDto:
+      type: object
+      properties:
+        DocContent:
+          type: string
+        FileName:
+          type: string
+        OrderedSignatures:
+          type: boolean
+        IssuerName:
+          type: string
+        ExpirationDate:
+          type: string
+        NotificationURL:
+          type: string
+        AdditionalData:
+          type: string
+        SignedDocumentRecipients:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.DocumentRecipientDTO'
+        RejectedDocumentRecipients:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.DocumentRecipientDTO'
+        Tag:
+          type: string
+        ConvertFormToReadOnly:
+          type: boolean
+        Appearance:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.DocAppearanceDTO'
+        Signers:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.SignerDTO'
+        IssuerIdentifier:
+          type: string
+        SenderName:
+          type: string
+        Description:
+          type: string
+        NotificationConfig:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.NotificationConfig'
+    DocGuidDto:
+      type: object
+      properties:
+        DocGUI:
+          type: string
+          format: uuid
+    DocumentContentDto:
+      type: object
+      properties:
+        DocContent:
+          type: string
+        FileName:
+          type: string
+        AdditionalData:
+          type: string
+    SignedDocumentDto:
+      type: object
+      properties:
+        DocContent:
+          type: string
+        FileName:
+          type: string
+        AdditionalData:
+          type: string
+    DocumentInfoDto:
+      type: object
+      properties:
+        FileName:
+          type: string
+        DocGUI:
+          type: string
+        DocStatus:
+          type: string
+        Downloaded:
+          type: boolean
+        AdditionalData:
+          type: string
+        Signers:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.SignerInfoDTO' 
+    BatchInfoDto:
+      type: object
+      properties:
+        BatchGUI:
+          type: string
+        BatchStatus:
+          type: string
+        Docs:
+          type: array
+          items: 
+            type: object
+            properties: 
+              DocGUI:
+                type: string
+              Status:
+                type: string
+    DocumentListItemDto:
+      type: object
+      properties:
+        FileName:
+          type: string
+        DocGUI:
+          type: string
+        DocStatus:
+          type: string
+        Downloaded: 
+          type: boolean
+        AdditionalData: 
+          type: string
+    GetDocumentListItemsDto:
+      type: object
+      properties: 
+        PageNumber:
+          type: integer
+        TotalPages:
+          type: integer
+        PageSize:
+          type: integer
+        Count:
+          type: integer
+        HasPrevious:
+          type: boolean
+        HasNext:
+          type: boolean
+        OrderBy:
+          type: string
+        OrderType:
+          type: string
+        SearchText:
+          type: string
+        List:
+          type: array
+          items: 
+            $ref: '#/components/schemas/DocumentListItemDto'
+    DocumentListDeleteResultDto:
+      type: object
+      properties:
+        OperationResult:
+          type: string
+        DeletedDocGUIList:
+          type: array
+          items:
+            type: string
+    SignedDocumentReportDto:
+      type: object
+      properties:
+        DocContent:
+          type: string
+    SignatureViDRemoteURLDto:
+      type: object
+      properties:
+        SignatureViDRemoteURL:
+          type: string
+    SignatureViDRemoteURLChannelDto:
+      type: object
+      properties:
+        Channel:
+          type: string
+        Destination:
+          type: string
+        EmailNotification:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.SignatureNotificationEmailDTO'
+    AttachmentDto:
+      type: object
+      properties:
+        FileName:
+          type: string
+        DocContent:
+          type: string
+    AttachmentGuidDto:
+      type: object
+      properties:
+        GUID:
+          type: string
+    VIDremoteSignerDataDto:
+      type: object
+      properties:
+        SignerData:
+          type: object
+          properties:
+            email:
+              type: string
+            phonenumber:
+              type: string
+    BatchDto:
+      type: object
+      properties:
+        OrderedSignatures:
+          type: boolean
+        IssuerName:
+          type: string
+        ExpirationDate:
+          type: string
+        Signers:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.SignerDTO'
+        Appearance:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.DocAppearanceDTO'
+        SenderName:
+          type: string
+        NotificationConfig:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.BatchNotificationConfig'
+    DocBatchGuidDto:
+      type: object
+      properties:
+        DocBatchGUI:
+          type: string
+          format: uuid
+    DocumentBatchV2_0Dto:
+      type: object
+      properties:
+        FileName:
+          type: string
+        DocContent:
+          type: string
+        AdditionalData:
+          type: string
+        NotificationURL:
+          type: string
+        Tag:
+          type: string
+        ConvertFormToReadOnly:
+          type: boolean
+        Signatures:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.SignatureDataDTO'
+        SignedDocumentRecipients:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.DocumentRecipientDTO'
+      example:
+        FileName: testdoc.pdf
+        DocContent: JVBE...FT0Y=
+        ConvertFormToReadOnly: false
+        Signatures: []
+    DocumentBatchStatusDto:
+      type: object
+      properties:
+        status:
+          type: string
+      example:
+        status: close
+    SearchTermsDto:
+      type: object
+      properties:
+        Terms:
+          type: object
+          additionalProperties:
+            type: string
+      example:
+        Terms:
+          additionaldata: My Additional Data Trial
+          elementtype: document
+    EDeliveryDto:
+      type: object
+      properties:
+        RecipientEmailAddress:
+          type: string
+        RecipientPhoneNumber:
+          type: string
+        Language:
+          type: string
+        FileName:
+          type: string
+        DocContent:
+          type: string
+        IssuerName:
+          type: string
+        AdditionalData:
+          type: string
+        ExpirationDate:
+          type: string
+        NotificationEmails:
+          type: array
+          items:
+            type: string
+        SendDocToRecipient:
+          type: boolean
+        EDeliveryEmailMessage:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.EDeliveries.EDeliveryEmailMessageDTO'
+        Reminder:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.EDeliveries.EDeliveryReminderDTO'
+        AllowEmptyPhoneNumber:
+          type: boolean
+    EDeliveryGuidDto:
+      type: object
+      properties:
+        GUID:
+          type: string
+          format: uuid
+    EDeliverySummaryDto:
+      type: object
+      properties:
+        GUID:
+          type: string
+        RecipientEmail:
+          type: string
+        RecipientPhoneNumber:
+          type: string
+        Status:
+          type: string
+        SendingDate:
+          type: string
+        DeliveryDate:
+          type: string
+        ExpirationDate:
+          type: string
+        Documents:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.EDeliveries.EDeliveryDocSummaryDTO'
+    EDeliveryInfoDto:
+      type: object
+      properties:
+        GUID:
+          type: string
+        RecipientEmail:
+          type: string
+        RecipientPhoneNumber:
+          type: string
+        Language:
+          type: string
+        Status:
+          type: string
+        SendingDate:
+          type: string
+        DeliveryDate:
+          type: string
+        ExpirationDate:
+          type: string
+        Docs:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.EDeliveries.EDeliveryDocInfoDTO'
+        Reminder:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.EDeliveries.EDeliveryReminderInfoDTO'
+    EDeliveryReportDto:
+      type: object
+      properties:
+        DocContent:
+          type: string
+    EDeliveryReminderChannelDto:
+      type: object
+      properties:
+        Channel:
+          type: string
+        Destination:
+          type: string
+        EmailNotification:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.EDeliveries.EDeliveryEmailMessageDTO'
+    EDeliverySearchTermsDto:
+      type: object
+      properties:
+        Terms:
+          type: object
+          additionalProperties:
+            type: string
+      example:
+        Terms:
+          Status: pending/delivered/expired
+
+    VIDCloudRestPubDTOs.DTOs.DocAppearanceDTO:
+      type: object
+      properties:
+        App:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.AppAppearanceDTO'
+        EmailNotification:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.EmailNotificationAppearanceDTO'
+    VIDCloudRestPubDTOs.DTOs.BatchNotificationConfig:
+      type: object
+      properties:
+        BatchNotification:
+          type: boolean
+        DocNotification:
+          type: boolean
+        SignerNotification:
+          type: boolean
+    VIDCloudRestPubDTOs.DTOs.AppAppearanceDTO:
+      type: object
+      properties:
+        Logo:
+          type: string
+        PrimaryColor:
+          type: string
+        PrimaryTextColor:
+          type: string
+        SecondaryColor:
+          type: string
+        SecondaryTextColor:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.EmailNotificationAppearanceDTO:
+      type: object
+      properties:
+        CorporateLogo:
+          type: string
+        CorporateColor:
+          type: string
+        CorporateLogoWidth:
+          type: integer
+          format: int32
+    VIDCloudRestPubDTOs.DTOs.DocumentRecipientDTO:
+      type: object
+      properties:
+        Email:
+          type: string
+        Language:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.DocumentBatchInfoStatusDTO:
+      type: object
+      properties:
+        Guid:
+          type: string
+        Status:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.NotificationConfig:
+      type: object
+      properties:
+        DocNotification:
+          type: boolean
+        SignerNotification:
+          type: boolean
+    VIDCloudRestPubDTOs.DTOs.DocBatchDTO:
+      type: object
+      properties:
+        FileName:
+          type: string
+        DocContent:
+          type: string
+        AdditionalData:
+          type: string
+        NotificationURL:
+          type: string
+        Tag:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.DocumentTraceDTO:
+      type: object
+      properties:
+        Operation:
+          type: string
+        OperationResult:
+          type: string
+        Message:
+          type: string
+        IP:
+          type: string
+        Timestamp:
+          type: string
+    VIDCloudRestPubDTOs.DTOEntities.VisibleDTO:
+      type: object
+      properties:
+        Page:
+          type: integer
+          format: int32
+        PosX:
+          type: integer
+          format: int32
+        PosY:
+          type: integer
+          format: int32
+        SizeX:
+          type: integer
+          format: int32
+        SizeY:
+          type: integer
+          format: int32
+        SignatureField:
+          type: string
+        Anchor:
+          type: string
+    VIDCloudRestPubDTOs.DTOEntities.SignerDTO:
+      type: object
+      properties:
+        SignerName:
+          type: string
+        TypeOfID:
+          type: string
+        NumberID:
+          type: string
+        DeviceName:
+          type: string
+        Visible:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.VisibleDTO'
+        SignerGUI:
+          type: string
+        eMail:
+          type: string
+        isDigitalIdUser:
+          type: boolean
+        Form:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormDTO'
+        SignatureType:
+          type: string
+        Language:
+          type: string
+        PhoneNumber:
+          type: string
+        Reminder:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.SignatureReminderDTO'
+        NotificationEmailMessage:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.SignatureNotificationEmailDTO'
+        sendSignedDoc:
+          type: boolean
+        StampCertificate:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.StampCertificateDTO'
+        CentralizedCertificate:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.CentralizedCertificateDTO'
+        SkipSignatureEmail:
+          type: boolean
+        AdditionalInfo:
+          type: string
+        SendCentralizedSignerEmailNotification:
+          type: boolean
+        LocalSignature:
+          type: string
+        AllowEmptyPhoneNumber:
+          type: boolean
+        SignatureReason:
+          type: string
+        PersonalCode:
+          type: string
+        DocumentIdImages:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.SignerDocumentIdImageDTO'
+        SignerData:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Signer.SignerDataDto'
+        SSICredentials:
+          type: array
+          items:
+            type: string
+        Approvers:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.ApproverDTO'
+    VIDCloudRestPubDTOs.DTOEntities.SignatureReminderDTO:
+      type: object
+      properties:
+        Frequency:
+          type: integer
+          format: int32
+        MaxRetries:
+          type: integer
+          format: int32
+    VIDCloudRestPubDTOs.DTOEntities.SignatureNotificationEmailDTO:
+      type: object
+      properties:
+        eMailBody:
+          type: string
+        eMailSubject:
+          type: string
+    VIDCloudRestPubDTOs.DTOEntities.StampCertificateDTO:
+      type: object
+      properties:
+        CertificateGUI:
+          type: string
+        Pin:
+          type: string
+    VIDCloudRestPubDTOs.DTOEntities.CentralizedCertificateDTO:
+      type: object
+      properties:
+        CertificateGUID:
+          type: string
+    VIDCloudRestPubDTOs.DTOEntities.SignerDocumentIdImageDTO:
+      type: object
+      properties:
+        Front:
+          type: string
+        Back:
+          type: string
+    VIDCloudRestPubDTOs.DTOEntities.ApproverDTO:
+      type: object
+      properties:
+        LegalId:
+          type: string
+    VIDCloudRestPubDTOs.DTOEntities.SignatureDataDTO:
+      type: object
+      properties:
+        Visible:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.VisibleDTO'
+        Form:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormDTO'
+        AdditionalSignatures:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.VisibleDTO'
+    VIDCloudRestPubDTOs.DTOEntities.SignerInfoDTO:
+      type: object
+      properties:
+        SignerGUI:
+          type: string
+        SignerName:
+          type: string
+        SignatureStatus:
+          type: string
+        RejectionReason:
+          type: string
+        TypeOfID:
+          type: string
+        NumberID:
+          type: string
+        UserNoticesInfo:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.UserNoticeInfoDTO'
+        FormInfo:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormInfoDTO'
+        OperationTime:
+          type: string
+    VIDCloudRestPubDTOs.DTOEntities.UserNoticeInfoDTO:
+      type: object
+      properties:
+        UserNoticeName:
+          type: string
+        UserNoticeObject:
+          type: object
+          properties: {}
+        UserNoticeType:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.Signer.SignerDataDto:
+      type: object
+      properties:
+        SignerNameProperties:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Signer.SignerDataProperties'
+        NumberIdProperties:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Signer.SignerDataProperties'
+        TypeOfIdProperties:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Signer.SignerDataProperties'
+        TypeOfIdsAllowed:
+          type: array
+          items:
+            type: string
+    VIDCloudRestPubDTOs.DTOs.Signer.SignerDataProperties:
+      type: object
+      properties:
+        Editable:
+          type: boolean
+        Required:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.EDeliveries.EDeliveryEmailMessageDTO:
+      type: object
+      properties:
+        Body:
+          type: string
+        Subject:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.EDeliveries.EDeliveryReminderDTO:
+      type: object
+      properties:
+        Frequency:
+          type: integer
+          format: int32
+        MaxRetries:
+          type: integer
+          format: int32
+    VIDCloudRestPubDTOs.DTOs.EDeliveries.EDeliveryDocSummaryDTO:
+      type: object
+      properties:
+        FileName:
+          type: string
+        GUID:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.EDeliveries.EDeliveryDocInfoDTO:
+      type: object
+      properties:
+        GUID:
+          type: string
+        FileName:
+          type: string
+        AdditionalData:
+          type: string
+        Delivered:
+          type: boolean
+        Downloaded:
+          type: boolean
+        DeliveryDate:
+          type: string
+        DownloadDate:
+          type: string
+        EDeliveryEvidences:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.EDeliveries.EDeliveryEvidenceInfoDTO'
+    VIDCloudRestPubDTOs.DTOs.EDeliveries.EDeliveryReminderInfoDTO:
+      type: object
+      properties:
+        Frequency:
+          type: integer
+          format: int32
+        MaxRetries:
+          type: integer
+          format: int32
+        CurrentRetries:
+          type: integer
+          format: int32
+    VIDCloudRestPubDTOs.DTOs.EDeliveries.EDeliveryEvidenceInfoDTO:
+      type: object
+      properties:
+        EvidenceType:
+          type: string
+        EvidenceDate:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.Forms.FormLayoutDTO:
+      type: object
+      properties:
+        FontFamily:
+          type: string
+        FontSize:
+          type: string
+        IsHTML:
+          type: boolean
+    VIDCloudRestPubDTOs.DTOs.Forms.FormSectionDTO:
+      type: object
+      properties:
+        Groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormGroupDTO'
+    VIDCloudRestPubDTOs.DTOs.Forms.FormDTO:
+      type: object
+      properties:
+        FormDisplay:
+          type: string
+        Layout:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormLayoutDTO'
+        Sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormSectionDTO'
+    VIDCloudRestPubDTOs.DTOs.Forms.FormGroupDTO:
+      type: object
+      properties:
+        Title:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormTitleDTO'
+        RadioButtons:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormRadioButtonDTO'
+        CheckBoxes:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormCheckBoxDTO'
+        TextBoxes:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormTextBoxDTO'
+        Attachments:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormAttachmentDTO'
+    VIDCloudRestPubDTOs.DTOs.Forms.FormTitleDTO:
+      type: object
+      properties:
+        Text:
+          type: string
+        Position:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormPositionDTO'
+        DisablePrintPDF:
+          type: boolean
+    VIDCloudRestPubDTOs.DTOs.Forms.FormRadioButtonDTO:
+      type: object
+      properties:
+        Id:
+          type: string
+        Title:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormTitleDTO'
+        Choices:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormRadioButtonChoiceDTO'
+        Condition:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormConditionDTO'
+        SelectedChoice:
+          type: integer
+          format: int32
+    VIDCloudRestPubDTOs.DTOs.Forms.FormCheckBoxDTO:
+      type: object
+      properties:
+        Id:
+          type: string
+        Title:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormTitleDTO'
+        Condition:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormConditionDTO'
+        Response:
+          type: boolean
+        Appearance:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.Forms.FormTextBoxDTO:
+      type: object
+      properties:
+        Id:
+          type: string
+        Title:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormTitleDTO'
+        MaxLines:
+          type: integer
+          format: int32
+        Condition:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormConditionDTO'
+        Response:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormTitleDTO'
+        MaxLength:
+          type: integer
+          format: int32
+    VIDCloudRestPubDTOs.DTOs.Forms.FormAttachmentDTO:
+      type: object
+      properties:
+        Id:
+          type: string
+        Title:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormTitleDTO'
+        Condition:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormConditionDTO'
+        Required:
+          type: string
+        Response:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormAttachmentResponseDTO'
+    VIDCloudRestPubDTOs.DTOs.Forms.FormPositionDTO:
+      type: object
+      properties:
+        PosX:
+          type: integer
+          format: int32
+        PosY:
+          type: integer
+          format: int32
+        SizeX:
+          type: integer
+          format: int32
+        Page:
+          type: integer
+          format: int32
+        Anchor:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.Forms.FormRadioButtonChoiceDTO:
+      type: object
+      properties:
+        Title:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormTitleDTO'
+    VIDCloudRestPubDTOs.DTOs.Forms.FormConditionDTO:
+      type: object
+      properties:
+        Id:
+          type: string
+        Result:
+          type: integer
+          format: int32
+    VIDCloudRestPubDTOs.DTOs.Forms.FormAttachmentResponseDTO:
+      type: object
+      properties:
+        FileInBase64:
+          type: string
+        Position:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormAttachmentPositionDTO'
+    VIDCloudRestPubDTOs.DTOs.Forms.FormAttachmentPositionDTO:
+      type: object
+      properties:
+        PosX:
+          type: integer
+          format: int32
+        PosY:
+          type: integer
+          format: int32
+        SizeX:
+          type: integer
+          format: int32
+        Page:
+          type: integer
+          format: int32
+        Anchor:
+          type: string
+        SizeY:
+          type: integer
+          format: int32
+    VIDCloudRestPubDTOs.DTOs.Forms.FormInfoDTO:
+      type: object
+      properties:
+        Sections:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormSectionInfoDTO'
+    VIDCloudRestPubDTOs.DTOs.Forms.FormSectionInfoDTO:
+      type: object
+      properties:
+        Groups:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormGroupInfoDTO'
+    VIDCloudRestPubDTOs.DTOs.Forms.FormGroupInfoDTO:
+      type: object
+      properties:
+        Title:
+          type: string
+        RadioButtons:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormRadioButtonInfoDTO'
+        CheckBoxes:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormCheckBoxInfoDTO'
+        TextBoxes:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.Forms.FormTextBoxInfoDTO'
+    VIDCloudRestPubDTOs.DTOs.Forms.FormRadioButtonInfoDTO:
+      type: object
+      properties:
+        Id:
+          type: string
+        Title:
+          type: string
+        Response:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.Forms.FormCheckBoxInfoDTO:
+      type: object
+      properties:
+        Id:
+          type: string
+        Title:
+          type: string
+        Response:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.Forms.FormTextBoxInfoDTO:
+      type: object
+      properties:
+        Id:
+          type: string
+        Title:
+          type: string
+        Response:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.TSP.SignatureRequestSignerDataDTO:
+      type: object
+      properties:
+        TypeOfID:
+          type: string
+        NumberID:
+          type: string
+        SignerName:
+          type: string
+        SignatureType:
+          type: string
+        eMail:
+          type: string
+        Language:
+          type: string
+        PhoneNumber:
+          type: string
+        DeviceName:
+          type: string
+        SignerGUI:
+          type: string
+        OperationTime:
+          type: string
+        SignatureStatus:
+          type: string
+        RejectionReason:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.TSP.SignatureRequestCertificateDTO:
+      type: object
+      properties:
+        DN:
+          type: string
+        ExpirationDate:
+          type: string
+        Cert:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.Swisscom.SigantureRequestCMSDTO:
+      type: object
+      properties:
+        CMS:
+          type: string
+    
+    VidCloudLib.Utils.PaginationDTO:
+      type: object
+      properties:
+        SearchText:
+          type: string
+        IsEmpty:
+          type: boolean
+          readOnly: true
+        PageNumber:
+          type: integer
+          format: int32
+        PageSize:
+          type: integer
+          format: int32
+        OrderBy:
+          type: string
+        OrderType:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.DocumentBatchDTO:
+      type: object
+      properties:
+        IssuerName:
+          type: string
+        ExpirationDate:
+          type: string
+        OrderedSignatures:
+          type: boolean
+        Docs:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.DocBatchDTO'
+        Signers:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOEntities.SignerDTO'
+    VIDCloudRestPubDTOs.DTOs.DocumentBatchInfoDTO:
+      type: object
+      properties:
+        Guid:
+          type: string
+        BatchStatus:
+          type: string
+        Docs:
+          type: array
+          items:
+            $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.DocumentBatchInfoStatusDTO'
+    VIDCloudRestPubDTOs.DTOs.OauthRequestDTO:
+      type: object
+      properties:
+        grant_type:
+          type: string
+        username:
+          type: string
+        password:
+          type: string
+        scope:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.DocumentListDeleteResultDTO:
+      type: object
+      properties:
+        OperationResult:
+          type: string
+        DeletedDocGUIList:
+          type: array
+          items:
+            type: string
+    VIDCloudRestPubDTOs.DTOs.DocumentListItemDTO:
+      type: object
+      properties:
+        FileName:
+          type: string
+        DocGUI:
+          type: string
+        DocStatus:
+          type: string
+        Downloaded:
+          type: boolean
+        AdditionalData:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.OauthResponseDTO:
+      type: object
+      properties:
+        token_type:
+          type: string
+        access_token:
+          type: string
+        expires_in:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.ProxyCA.ProxyCACMSResponseDTO:
+      type: object
+      properties:
+        CMS:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.ProxyCA.ProxyCACertificateResponseDTO:
+      type: object
+      properties:
+        GUID:
+          type: string
+        Certalias:
+          type: string
+        DN:
+          type: string
+        Expirationdate:
+          type: string
+          format: date-time
+        Cert:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.ProxyCA.ProxyCAPKCS1SignatureRequestDTO:
+      type: object
+      properties:
+        hash:
+          type: string
+        hashAlgorithm:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.ProxyCA.ProxyCAPKCS1SignatureResponseDTO:
+      type: object
+      properties:
+        signedHash:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.TSP.SignatureRequestDTO:
+      type: object
+      properties:
+        NotificationURL:
+          type: string
+        AdditionalData:
+          type: string
+        Signer:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.TSP.SignatureRequestSignerDataDTO'
+    VIDCloudRestPubDTOs.DTOs.TSP.SignatureRequestGUIDDTO:
+      type: object
+      properties:
+        GUID:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.TSP.SignatureRequestSignatureDataDTO:
+      type: object
+      properties:
+        SignatureImage:
+          type: string
+        Metadata:
+          type: string
+        Certificate:
+          $ref: '#/components/schemas/VIDCloudRestPubDTOs.DTOs.TSP.SignatureRequestCertificateDTO'
+    VIDCloudRestPubDTOs.DTOs.TSP.SignatureRequestHashDTO:
+      type: object
+      properties:
+        hash:
+          type: string
+        hashalgorithm:
+          type: string
+    VIDCloudRestPubDTOs.DTOs.TSP.SignatureRequestSignedHashDTO:
+      type: object
+      properties:
+        signedhash:
+          type: string
+  securitySchemes:
+    BasicAuth:
+      type: http
+      description: Basic HTTP Authentication
+      scheme: basic
+    BearerAuth:
+      type: http
+      description: Bearer Token Authentication (JWT)
+      scheme: bearer
+  parameters:
+    Path_SignerId:
+      name: Id
+      in: path
+      description: 'Signer ID'
+      example: 00000000-0000-0000-0000-000000000000
+      required: true
+      schema:
+        type: string
+        format: uuid
+    Path_DocumentId:
+      name: Id
+      in: path
+      description: 'Document ID'
+      example: 00000000-0000-0000-0000-000000000000
+      required: true
+      schema:
+        type: string
+        format: uuid
+    Path_BatchId:
+      name: Id
+      in: path
+      description: 'Batch ID'
+      example: 00000000-0000-0000-0000-000000000000
+      required: true
+      schema:
+        type: string
+        format: uuid
+    Path_Lang:
+      name: Lang
+      in: path
+      description: Language code by report
+      example: 'es'
+      required: true
+      schema:
+        type: string
+        enum:
+        - 'es'
+        - 'en'
+        - 'eu'
+        - 'br'
+        - 'ca'
+        - 'de'
+        - 'fi'
+        - 'fr'
+        - 'gl'
+        - 'hu'
+        - 'it'
+        - 'nl'
+        - 'no'
+        - 'pl'
+        - 'pt'
+    Path_GetDocumentListByStatus:
+      name: 'Status'
+      in: 'path'
+      description: 'Document Status Type'
+      example: all
+      required: true
+      schema:
+        type: string
+        enum:
+        - all
+        - unsigned
+        - rejected
+        - signed
+        - signednotdownloaded
+        - signeddownloaded
+    Path_DeleteDocumentListByStatus:
+      name: Status
+      in: path
+      description: 'Document Status Type'
+      example: unsigned
+      required: true
+      schema:
+        type: string
+        enum:
+        - unsigned
+        - rejected
+    Query_PaginationSearchText:
+      name: SearchText
+      in: query
+      description: 'Search text in File Name, Document Id, Document Status or Additional Data'
+      required: false
+      schema:
+        type: string
+    Query_PaginationPageNumber:
+      name: PageNumber
+      in: query
+      description: 'Page Number'
+      example: 1
+      required: false
+      schema:
+        type: integer
+    Query_PaginationPageSize:
+      name: PageSize
+      in: query
+      description: 'Page Size'
+      example: 1
+      required: false
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 20
+    Query_PaginationOrderBy:
+      name: OrderBy
+      in: query
+      description: 'Order By'
+      example: 'FileName'
+      required: false
+      schema:
+        type: string
+        enum:
+        - UploadTime
+        - FileName
+    Query_PaginationOrderType:
+      name: OrderType
+      in: query
+      description: 'Order Type'
+      example: 'asc'
+      required: false
+      schema:
+        type: string
+        enum:
+        - asc
+        - des
+  responses:
+    BadRequest:
+      description: (Bad Request - 400)
+      content:
+        text/plain:
+          schema:
+            $ref: '#/components/schemas/VIDCloudExceptionResponse'
+    Unauthorized:
+      description: (Unauthorized - 401)
+      content:
+        text/plain:
+          schema:
+            $ref: '#/components/schemas/VIDCloudExceptionResponse'
+    Forbidden:
+      description: (Forbidden - 403)
+      content:
+        text/plain:
+          schema:
+            $ref: '#/components/schemas/VIDCloudExceptionResponse'
+    NotFound:
+      description: (Not Found - 404)
+      content:
+        text/plain:
+          schema:
+            $ref: '#/components/schemas/VIDCloudExceptionResponse'
+    Conflict:
+      description: (Conflict - 409)
+      content:
+        text/plain:
+          schema:
+            $ref: '#/components/schemas/VIDCloudExceptionResponse'
+    InternalServerError:
+      description: (Internal Server Error - 500)
+      content:
+        text/plain:
+          schema:
+            $ref: '#/components/schemas/VIDCloudExceptionResponse'

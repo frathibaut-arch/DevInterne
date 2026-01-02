@@ -1,0 +1,6 @@
+@VidCloud.Server_HostAddress = http://localhost:5112
+
+GET {{VidCloud.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

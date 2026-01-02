@@ -31,4 +31,3 @@ D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Server\obj\Debug\net9.0\refint\VidCl
 D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Server\obj\Debug\net9.0\VidCloud.Server.pdb
 D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Server\obj\Debug\net9.0\VidCloud.Server.genruntimeconfig.cache
 D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Server\obj\Debug\net9.0\ref\VidCloud.Server.dll
-D:\DEV c#\AntiGravity\VidCloudDemo\VidCloud.Server\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt

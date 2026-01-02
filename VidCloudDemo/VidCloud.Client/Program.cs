@@ -10,7 +10,7 @@ namespace VidCloud.Client
         static async Task Main(string[] args)
         {
             var httpClient = new HttpClient();
-            var client = new VidCloudClient(httpClient);
+            var client = new Client(httpClient);
 
             Console.WriteLine("Client created successfully!");
 

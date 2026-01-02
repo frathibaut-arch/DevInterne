@@ -12,6 +12,6 @@
 
 
   <Target Name="GenerateVidCloudController" BeforeTargets="Build">
-     <Exec Command="$(NSwagExe) openapi2cscontroller /input:&quot;..\vidcloud.yaml&quot; /classname:VidCloudController /namespace:VidCloud.Server.Controllers /output:Controllers/VidCloudController.cs /ControllerBaseClass:Microsoft.AspNetCore.Mvc.ControllerBase /GenerateControllerInterfaces:true" />
+     <Exec Command="dotnet &quot;$(MSBuildProjectDirectory)\..\nswag_tool\Net80\dotnet-nswag.dll&quot; openapi2cscontroller /input:&quot;..\vidcloud.yaml&quot; /classname:VidCloudController /namespace:VidCloud.Server.Controllers /output:Controllers/VidCloudController.cs /ControllerBaseClass:Microsoft.AspNetCore.Mvc.ControllerBase" />
   </Target>
 </Project>
